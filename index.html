@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情感基因图谱 - Emotional DNA Visualizer</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- 欢迎页 -->
+    <div id="welcome-page" class="page active">
+        <div class="container">
+            <h1 class="title">情感基因图谱</h1>
+          <p class="subtitle">Emotional DNA Visualizer</p>
+            <p class="description">
+                将你与母亲的关系、记忆、情感转化为独特的"情感DNA"可视化艺术作品。<br>
+             每个人的情感基因图谱都是独一无二的。
+            </p>
+            <button class="btn-primary" onclick="app.startQuestionnaire()">开始创建</button>
+        </div>
+    </div>
+
+    <!-- 问卷页 -->
+    <div id="questionnaire-page" class="page">
+      <div class="container">
+      <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+         </div>
+            <div class="question-container" id="question-container">
+                <!-- 问题将动态插入 -->
+            </div>
+            <div class="navigation">
+                <button class="btn-secondary" id="prev-btn" onclick="app.previousQuestion()">上一题</button>
+                <button class="btn-primary" id="next-btn" onclick="app.nextQuestion()">下一题</button>
+    </div>
+        </div>
+    </div>
+
+    <!-- 生成页 -->
+    <div id="generating-page" class="page">
+        <div class="container">
+            <div class="loader"></div>
+            <h2>正在分析情感数据...</h2>
+         <p id="generating-text">构建情感基因序列</p>
+        </div>
+    </div>
+
+    <!-- 展示页 -->
+    <div id="display-page" class="page">
+        <div id="canvas-container"></div>
+        <div class="control-panel">
+            <h3>你的情感基因图谱</h3>
+            <div class="controls">
+                <button class="btn-icon" onclick="app.toggleAutoRotate()" title="自动旋转">
+            <span id="rotate-icon">⟳</span>
+                </button>
+                <button class="btn-icon" onclick="app.toggleParticles()" title="粒子效果">
+               <span id="particle-icon">✨</span>
+                </button>
+                <button class="btn-icon" onclick="app.resetCamera()" title="重置视角">
+                    <span>⌂</span>
+             </button>
+          </div>
+            <button class="btn-primary" onclick="app.exportImage()">导出高清图片</button>
+          <button class="btn-secondary" onclick="app.exportAnimation()">导出动画</button>
+         <button class="btn-secondary" onclick="app.showExplanation()">查看解读</button>
+            <button class="btn-secondary" onclick="app.restart()">重新创建</button>
+        </div>
+    </div>
+
+    <!-- 解读页 -->
+    <div id="explanation-page" class="page">
+        <div class="container">
+            <h2>你的情感基因图谱解读</h2>
+            <div id="explanation-content" class="explanation-content">
+                <!-- 解读内容将动态生成 -->
+            </div>
+            <button class="btn-primary" onclick="app.backToDisplay()">返回</button>
+        </div>
+    </div>
+
+    <!-- Three.js 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- 应用脚本 -->
+    <script src="src/utils.js"></script>
+    <script src="src/questionnaire.js"></script>
+    <script src="src/dna-generator.js"></script>
+    <script src="src/visualizer.js"></script>
+    <script src="src/exporter.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>

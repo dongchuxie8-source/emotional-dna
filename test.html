@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+         background: #1a1f3a;
+            color: white;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+         border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+       margin: 5px;
+            cursor: pointer;
+        }
+        .success { color: #4ade80; }
+        .error { color: #f87171; }
+    </style>
+</head>
+<body>
+    <h1>情感基因图谱 - 诊断测试</h1>
+    
+    <div class="test-section">
+        <h2>1. JavaScript基础测试</h2>
+        <button onclick="alert('JavaScript工作正常！')">测试JavaScript</button>
+        <p id="js-test"></p>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Three.js加载测试</h2>
+        <button onclick="testThreeJS()">测试Three.js</button>
+        <p id="threejs-test"></p>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. 脚本加载测试</h2>
+        <button onclick="testScripts()">测试脚本</button>
+        <p id="scripts-test"></p>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. App对象测试</h2>
+        <button onclick="testApp()">测试App</button>
+        <p id="app-test"></p>
+  </div>
+    
+    <div class="test-section">
+     <h2>5. 控制台日志</h2>
+     <p>请打开浏览器控制台（F12）查看详细错误信息</p>
+    </div>
+
+    <!-- Three.js 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- 应用脚本 -->
+    <script src="src/utils.js"></script>
+    <script src="src/questionnaire.js"></script>
+    <script src="src/dna-generator.js"></script>
+    <script src="src/visualizer.js"></script>
+    <script src="src/exporter.js"></script>
+    <script src="src/main.js"></script>
+    
+    <script>
+        // 测试函数
+        function testThreeJS() {
+          const result = document.getElementById('threejs-test');
+          if (typeof THREE !== 'undefined') {
+                result.innerHTML = '<span class="success">✓ Three.js加载成功！版本: ' + THREE.REVISION + '</span>';
+            } else {
+                result.innerHTML = '<span class="error">✗ Three.js加载失败</span>';
+       }
+     }
+      
+        function testScripts() {
+        const result = document.getElementById('scripts-test');
+            let html = '';
+            
+          if (typeof Utils !== 'undefined') {
+                html += '<span class="success">✓ Utils加载成功</span><br>';
+          } else {
+                html += '<span class="error">✗ Utils加载失败</span><br>';
+            }
+            
+          if (typeof Questionnaire !== 'undefined') {
+                html += '<span class="success">✓ Questionnaire加载成功</span><br>';
+            } else {
+            html += '<span class="error">✗ Questionnaire加载失败</span><br>';
+          }
+            
+            if (typeof DNAGenerator !== 'undefined') {
+            html += '<span class="success">✓ DNAGenerator加载成功</span><br>';
+            } else {
+                html += '<span class="error">✗ DNAGenerator加载失败</span><br>';
+            }
+        
+            if (typeof Visualizer !== 'undefined') {
+            html += '<span class="success">✓ Visualizer加载成功</span><br>';
+            } else {
+            html += '<span class="error">✗ Visualizer加载失败</span><br>';
+          }
+            
+      if (typeof Exporter !== 'undefined') {
+                html += '<span class="success">✓ Exporter加载成功</span><br>';
+            } else {
+             html += '<span class="error">✗ Exporter加载失败</span><br>';
+         }
+            
+         result.innerHTML = html;
+        }
+        
+     function testApp() {
+            const result = document.getElementById('app-test');
+            if (typeof app !== 'undefined') {
+              result.innerHTML = '<span class="success">✓ App对象存在</span><br>';
+                
+            if (typeof app.startQuestionnaire === 'function') {
+              result.innerHTML += '<span class="success">✓ startQuestionnaire方法存在</span><br>';
+                    result.innerHTML += '<button onclick="app.startQuestionnaire()">尝试启动问卷</button>';
+                } else {
+                 result.innerHTML += '<span class="error">✗ startQuestionnaire方法不存在</span>';
+          }
+            } else {
+            result.innerHTML = '<span class="error">✗ App对象不存在</span>';
+            }
+      }
+        
+        // 页面加载后自动测试
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('js-test').innerHTML = '<span class="success">✓ JavaScript运行正常</span>';
+         
+            // 延迟测试Three.js（等待CDN加载）
+         setTimeout(() => {
+                testThreeJS();
+                testScripts();
+                testApp();
+            }, 1000);
+     });
+        
+        // 捕获所有错误
+        window.addEventListener('error', (e) => {
+            console.error('捕获到错误:', e.message, e.filename, e.lineno);
+      });
+    </script>
+</body>
+</html>

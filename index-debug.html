@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情感基因图谱 - Emotional DNA Visualizer (调试版)</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        #debug-console {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            max-height: 400px;
+       overflow-y: auto;
+            background: rgba(0,0,0,0.9);
+            color: #0f0;
+            padding: 10px;
+            font-family: monospace;
+         font-size: 12px;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+        z-index: 10000;
+        }
+        #debug-console div {
+            margin: 2px 0;
+        }
+        .debug-error { color: #f00; }
+        .debug-success { color: #0f0; }
+        .debug-info { color: #ff0; }
+    </style>
+</head>
+<body>
+    <!-- 调试控制台 -->
+    <div id="debug-console">
+        <div class="debug-info">调试控制台启动...</div>
+    </div>
+
+    <!-- 欢迎页 -->
+    <div id="welcome-page" class="page active">
+        <div class="container">
+            <h1 class="title">情感基因图谱</h1>
+            <p class="subtitle">Emotional DNA Visualizer</p>
+          <p class="description">
+                将你与母亲的关系、记忆、情感转化为独特的"情感DNA"可视化艺术作品。<br>
+                每个人的情感基因图谱都是独一无二的。
+            </p>
+            <button class="btn-primary" onclick="debugStartQuestionnaire()">开始创建</button>
+        </div>
+    </div>
+
+    <!-- 问卷页 -->
+    <div id="questionnaire-page" class="page">
+        <div class="container">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          <div class="question-container" id="question-container">
+                <!-- 问题将动态插入 -->
+            </div>
+            <div class="navigation">
+            <button class="btn-secondary" id="prev-btn" onclick="app.previousQuestion()">上一题</button>
+                <button class="btn-primary" id="next-btn" onclick="app.nextQuestion()">下一题</button>
+            </div>
+     </div>
+    </div>
+
+    <!-- 生成页 -->
+    <div id="generating-page" class="page">
+        <div class="container">
+          <div class="loader"></div>
+            <h2>正在分析情感数据...</h2>
+            <p id="generating-text">构建情感基因序列</p>
+        </div>
+    </div>
+
+    <!-- 展示页 -->
+    <div id="display-page" class="page">
+        <div id="canvas-container"></div>
+        <div class="control-panel">
+            <h3>你的情感基因图谱</h3>
+            <div class="controls">
+                <button class="btn-icon" onclick="app.toggleAutoRotate()" title="自动旋转">
+                  <span id="rotate-icon">⟳</span>
+                </button>
+            <button class="btn-icon" onclick="app.toggleParticles()" title="粒子效果">
+                    <span id="particle-icon">✨</span>
+        </button>
+              <button class="btn-icon" onclick="app.resetCamera()" title="重置视角">
+                    <span>⌂</span>
+            </button>
+            </div>
+            <button class="btn-primary" onclick="app.exportImage()">导出高清图片</button>
+            <button class="btn-secondary" onclick="app.exportAnimation()">导出动画</button>
+            <button class="btn-secondary" onclick="app.showExplanation()">查看解读</button>
+            <button class="btn-secondary" onclick="app.restart()">重新创建</button>
+        </div>
+    </div>
+
+    <!-- 解读页 -->
+    <div id="explanation-page" class="page">
+        <div class="container">
+         <h2>你的情感基因图谱解读</h2>
+            <div id="explanation-content" class="explanation-content">
+                <!-- 解读内容将动态生成 -->
+            </div>
+            <button class="btn-primary" onclick="app.backToDisplay()">返回</button>
+        </div>
+    </div>
+
+    <script>
+        // 调试日志函数
+        function debugLog(message, type = 'info') {
+            const console = document.getElementById('debug-console');
+            const div = document.createElement('div');
+         div.className = 'debug-' + type;
+            div.textContent = new Date().toLocaleTimeString() + ': ' + message;
+            console.appendChild(div);
+        console.scrollTop = console.scrollHeight;
+            
+          // 同时输出到浏览器控制台
+            if (type === 'error') {
+                window.console.error(message);
+            } else {
+              window.console.log(message);
+            }
+        }
+     
+        debugLog('页面开始加载', 'info');
+        
+        // 捕获所有错误
+        window.addEventListener('error', (e) => {
+          debugLog('错误: ' + e.message + ' 在 ' + e.filename + ':' + e.lineno, 'error');
+        });
+        
+      // 调试版启动函数
+        function debugStartQuestionnaire() {
+            debugLog('点击了开始创建按钮', 'info');
+          
+         if (typeof app === 'undefined') {
+                debugLog('错误: app对象不存在', 'error');
+              alert('错误：应用未正确加载。请查看调试控制台。');
+                return;
+            }
+        
+            debugLog('app对象存在', 'success');
+        
+            if (typeof app.startQuestionnaire !== 'function') {
+                debugLog('错误: startQuestionnaire方法不存在', 'error');
+         alert('错误：startQuestionnaire方法未定义');
+             return;
+            }
+        
+            debugLog('调用startQuestionnaire方法', 'info');
+            try {
+             app.startQuestionnaire();
+                debugLog('startQuestionnaire调用成功', 'success');
+            } catch (error) {
+                debugLog('startQuestionnaire调用失败: ' + error.message, 'error');
+                alert('错误：' + error.message);
+            }
+        }
+  </script>
+    <!-- Three.js 库 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js" 
+            onload="debugLog('Three.js加载成功', 'success')"
+            onerror="debugLog('Three.js加载失败', 'error')"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/examples/js/controls/OrbitControls.js"
+          onload="debugLog('OrbitControls加载成功', 'success')"
+         onerror="debugLog('OrbitControls加载失败', 'error')"></script>
+    
+    <!-- 应用脚本 -->
+    <script src="src/utils.js" 
+            onload="debugLog('utils.js加载成功', 'success')"
+            onerror="debugLog('utils.js加载失败', 'error')"></script>
+    <script src="src/questionnaire.js"
+            onload="debugLog('questionnaire.js加载成功', 'success')"
+            onerror="debugLog('questionnaire.js加载失败', 'error')"></script>
+    <script src="src/dna-generator.js"
+            onload="debugLog('dna-generator.js加载成功', 'success')"
+            onerror="debugLog('dna-generator.js加载失败', 'error')"></script>
+    <script src="src/visualizer.js"
+            onload="debugLog('visualizer.js加载成功', 'success')"
+            onerror="debugLog('visualizer.js加载失败', 'error')"></script>
+    <script src="src/exporter.js"
+            onload="debugLog('exporter.js加载成功', 'success')"
+         onerror="debugLog('exporter.js加载失败', 'error')"></script>
+    <script src="src/main.js"
+          onload="debugLog('main.js加载成功', 'success')"
+      onerror="debugLog('main.js加载失败', 'error')"></script>
+    
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            debugLog('DOM加载完成', 'success');
+            
+            // 检查所有对象
+       setTimeout(() => {
+                debugLog('开始检查对象...', 'info');
+         
+                if (typeof THREE !== 'undefined') {
+                    debugLog('✓ THREE对象存在，版本: ' + THREE.REVISION, 'success');
+            } else {
+          debugLog('✗ THREE对象不存在', 'error');
+              }
+            
+                if (typeof Utils !== 'undefined') {
+             debugLog('✓ Utils对象存在', 'success');
+            } else {
+                    debugLog('✗ Utils对象不存在', 'error');
+            }
+         
+                if (typeof Questionnaire !== 'undefined') {
+            debugLog('✓ Questionnaire对象存在', 'success');
+                } else {
+                 debugLog('✗ Questionnaire对象不存在', 'error');
+                }
+                
+                if (typeof DNAGenerator !== 'undefined') {
+                    debugLog('✓ DNAGenerator对象存在', 'success');
+              } else {
+                    debugLog('✗ DNAGenerator对象不存在', 'error');
+                }
+          
+                if (typeof Visualizer !== 'undefined') {
+                    debugLog('✓ Visualizer对象存在', 'success');
+                } else {
+                    debugLog('✗ Visualizer对象不存在', 'error');
+              }
+                
+                if (typeof Exporter !== 'undefined') {
+                    debugLog('✓ Exporter对象存在', 'success');
+          } else {
+                    debugLog('✗ Exporter对象不存在', 'error');
+                }
+                
+                if (typeof app !== 'undefined') {
+                 debugLog('✓ app对象存在', 'success');
+                    if (typeof app.startQuestionnaire === 'function') {
+                debugLog('✓ app.startQuestionnaire方法存在', 'success');
+                  } else {
+               debugLog('✗ app.startQuestionnaire方法不存在', 'error');
+              }
+             } else {
+                    debugLog('✗ app对象不存在', 'error');
+                }
+              
+                debugLog('检查完成，可以点击"开始创建"按钮', 'info');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

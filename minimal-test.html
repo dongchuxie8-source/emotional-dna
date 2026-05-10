@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最小测试</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+       text-align: center;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+         margin: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+     }
+        #status {
+            margin-top: 20px;
+      padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>情感基因图谱 - 最小测试</h1>
+        <p>点击按钮测试功能</p>
+    
+     <button onclick="test1()">测试1: 简单Alert</button>
+        <button onclick="test2()">测试2: 修改页面</button>
+        <button onclick="test3()">测试3: 加载Three.js</button>
+        
+        <div id="status">等待测试...</div>
+    </div>
+
+    <script>
+        console.log('脚本开始执行');
+        
+        function test1() {
+          alert('测试1成功！JavaScript工作正常');
+            document.getElementById('status').innerHTML = '✓ 测试1通过';
+        }
+        
+        function test2() {
+            document.getElementById('status').innerHTML = '✓ 测试2通过：页面可以修改';
+            console.log('测试2通过');
+        }
+        
+        function test3() {
+       const status = document.getElementById('status');
+            status.innerHTML = '正在加载Three.js...';
+            
+          // 动态加载Three.js
+         const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js';
+            script.onload = () => {
+                if (typeof THREE !== 'undefined') {
+              status.innerHTML = '✓ 测试3通过：Three.js加载成功！版本: ' + THREE.REVISION;
+              console.log('Three.js版本:', THREE.REVISION);
+                } else {
+                status.innerHTML = '✗ 测试3失败：THREE对象不存在';
+                }
+            };
+            script.onerror = () => {
+                status.innerHTML = '✗ 测试3失败：无法加载Three.js CDN';
+            };
+            document.head.appendChild(script);
+        }
+        
+        // 页面加载完成
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('页面加载完成');
+            document.getElementById('status').innerHTML = '页面已加载，可以开始测试';
+        });
+    </script>
+</body>
+</html>
